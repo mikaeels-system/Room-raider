@@ -26,6 +26,7 @@ export async function createEnemyRegistry({
   manifestUrl = './assets/enemies/manifest.json',
   onStatus = () => {},
   fetchImpl = globalThis.fetch,
+  cloneModel = (root) => root.clone(true),
 } = {}) {
   if (!THREE || !gltfLoader || !scene) {
     throw new Error('createEnemyRegistry requires THREE, gltfLoader and scene.');
@@ -89,7 +90,7 @@ export async function createEnemyRegistry({
 
   async function spawn(id, position = { x: 0, y: 0, z: 0 }) {
     const asset = await load(id);
-    const root = asset.root.clone(true);
+    const root = cloneModel(asset.root);
     root.position.set(position.x || 0, position.y || 0, position.z || 0);
 
     // Each instance needs its own mixer; cloned skinned meshes should use
@@ -138,7 +139,7 @@ export async function createEnemyRegistry({
     if (!active.has(instance)) return;
     active.delete(instance);
     scene.remove(instance.root);
-    instance.mixer?..stopAllAction();
+    instance.mixer?.stopAllAction();
     // Geometry/material disposal is intentionally not done here: cloned
     // instances may share resources. Dispose shared assets only at teardown.
   }
