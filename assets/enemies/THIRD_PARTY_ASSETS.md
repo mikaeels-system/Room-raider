@@ -1,36 +1,62 @@
-# Dark-fantasy enemy asset replacement
+# Room Raider — dark fantasy enemy asset plan
 
-## Visual target
+## Art direction and performance target
 
-Room Raider's enemy art direction is now **dark fantasy**, with detailed silhouettes, grim materials, threatening anatomy and readable shapes at first-person combat distance. Do not use the previous blocky CC0 sample Zombie/Knight as final gameplay art.
+Final direction: **dark fantasy**, with realistic/stylized-realistic anatomy, grimy PBR surfaces, threatening silhouettes, damaged armour and readable shapes in the first-person camera.
 
-Performance target: maximum visual quality, while keeping the browser game responsive. Every imported model must be profiled and optimized; do not assume that a free model is game-ready.
+The free CC0 Mint library has a broad catalogue of individual GLBs in this style. Its listed monster models are generally about 18.5k–20k triangles and 1.2–2.7 MB, which is a reasonable starting point for a detailed browser game. These are not automatically game-ready animated characters: the listed files are **static meshes**, not rigged models. CC0 allows use, modification and redistribution, including commercial use. Source catalogue: https://mint.gg/free-3d-models/collection/zombies-undead-monsters
 
-## Licensing-safe candidates investigated
+## Proposed roster mapping
 
-| Enemy use | Candidate | Technical / licence notes | Decision |
-|---|---|---|---|
-| Zombie | [Zombie Male, CodeLove](https://models.codelove.in/models/q-animated-characters-zombie-male/) | 4,046 triangles, rigged GLB, 10 clips, CC0, 188 KB. Low-poly rather than photoreal. | Possible fallback, not final dark-fantasy art |
-| Skeleton | [KayKit Skeletons](https://kaylousberg.itch.io/kaykit-skeletons) | Four rigged skeleton variants, shared animation pack; CC0. Stylized low-poly. | Possible fallback |
-| Orc | [Orc Cook, almighty3d](https://github.com/founden-bot/free-rigged-game-characters) | 8,660 triangles, 78-bone rig, idle/walk/run/attack/hurt, CC0. Stylized. | Possible fallback |
-| Rat / creature base | [War Boar, almighty3d](https://github.com/founden-bot/free-rigged-game-characters) | 7,316 triangles, 37-bone quadruped rig, walk clip, CC0. Not a rat; would need redesign. | Possible base only |
-| Zombie / Demon / Spider / other horror creatures | [Horror Monsters & Zombies pack](https://akuyzer.itch.io/horror-monsters-zombies-pack) | 13 PBR GLB/FBX creatures, 10 rigged, around 14k triangles each (except one 1.9M outlier). Rigged but no animation clips. Commercial game use permitted; raw file redistribution is prohibited. | Best visual match found, but cannot place raw GLBs in this public source repository or expose them as loose files. Requires a distribution method consistent with licence or written permission |
-| Dark Knight / Goblin / Witch | [Dark Fantasy Knight free pack](https://darkplates.itch.io/dark-fantasy-knight-free) | 70-bone rig and 313 clips; 517,488 triangles and 4K textures. Licence permits use in end products but explicitly prohibits uploading raw/extractable files to public repositories. | Not suitable for direct public-repo asset commit; needs heavy optimization and compliant packaging |
+| Room Raider enemy | Free CC0 source candidate | Planned use |
+|---|---|---|
+| Zombie | https://mint.gg/free-3d-models/realistic-zombie-man | Standard undead |
+| Goblin | https://mint.gg/free-3d-models/goblin-shaman | Fast smaller attacker; remove/adjust staff if needed |
+| Orc | https://mint.gg/free-3d-models/orc-warrior | Heavy melee enemy |
+| Skeleton | https://mint.gg/free-3d-models/armored-skeleton-knight | Sword-and-shield undead |
+| Mutant | https://mint.gg/free-3d-models/stitched-monster-character or https://mint.gg/free-3d-models/forest-troll | Large boss-type creature |
+| Bandit | https://mint.gg/free-3d-models/masked-thief-character | Human raider; add weapon/gear in Blender if required |
+| Demon | https://mint.gg/free-3d-models/armored-demon-lord | Supernatural heavy enemy |
+| Dark Knight | https://mint.gg/free-3d-models/armored-fantasy-knight | Armoured elite; distinct material/weapon treatment from Skeleton |
+| Spider | https://mint.gg/free-3d-models/giant-spider-monster | Fast crawling enemy |
+| Giant Rat | https://mint.gg/free-3d-models/brown-rat | Scale up for swarm enemy; quadruped rig required |
 
-## Why the earlier two models were removed
+## Rigging and animation
 
-The first Zombie and Knight GLBs were blocky low-poly characters and do not meet the requested visual direction. They were not wired into the live game. They have been removed from the project asset folders so they cannot accidentally be selected as final enemy art. Their original third-party CC0 pack remains linked in the source history.
+The Mint GLBs above are static meshes. They do **not** include skeletons, skin weights or animation clips. They must not be described as rigged until that work is completed.
 
-## Integration acceptance checklist
+Free workflow:
+1. Download each CC0 GLB from its model page.
+2. Import into Blender (free/open-source).
+3. Rig humanoids and creatures with appropriate skeletons; use separate quadruped/creature rigs for Spider and Rat.
+4. Create/retarget Idle, Walk/Run, Attack, Hit and Death clips.
+5. Export each validated character as GLB.
+6. Test GLB import, scale, orientation, materials, animation and performance in a separate Three.js preview before wiring into the live game.
 
-- A real GLB with mesh, skin weights, skeleton and appropriate materials.
-- Rig and clip names inspected before wiring into gameplay.
-- Enemy-specific animation mapping: idle, locomotion, attack, hit and death where available.
-- Spider and Rat use quadruped/creature rigs, not a humanoid rig.
-- Optimize meshes, textures and materials; create LODs where useful.
-- Test all ten enemies in the existing Three.js renderer before replacing live spawn logic.
-- Keep third-party assets out of the public repository if their licence prohibits raw/extractable redistribution.
+## Acceptance / performance checks
 
-## Current status
+- Aim for approximately 20k triangles per enemy as the initial high-detail budget; profile before increasing it.
+- Keep embedded textures around 1K–2K where possible; avoid unnecessary 4K maps.
+- Use one or a small number of materials per enemy.
+- Add LODs for enemies at distance and limit simultaneous animated enemies.
+- Ensure every model's feet/base are correctly grounded and its forward axis matches the game.
+- Check skinning deformations at shoulders, elbows, knees, jaw, wings and creature limbs.
+- Verify that each required clip exists and loops correctly.
+- Only after the preview passes should the live game spawn/animation code be changed.
 
-This document records source research and licence screening only. It does not claim that all ten final dark-fantasy models have been acquired, optimized or integrated. The live game has not been changed by this asset-selection pass.
+## Removed blocky samples
+
+The previously committed Vuena blocky Zombie and Knight samples were removed from the asset folders because they do not match the selected art direction. They were never connected to live gameplay. The old source files remain in Git history; do not restore them as final game art.
+
+## Status
+
+- [x] Dark-fantasy visual direction selected.
+- [x] Previous blocky GLBs removed from active asset folders.
+- [x] Ten free CC0 source candidates identified.
+- [ ] Download and validate the ten GLBs.
+- [ ] Rig and animate the ten characters.
+- [ ] Optimize and create LODs.
+- [ ] Preview all models in Three.js.
+- [ ] Integrate and test gameplay mapping.
+
+No paid generation credits or subscription services are required for this workflow. This plan does not claim that the ten models have already been downloaded, rigged or integrated.
