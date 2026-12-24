@@ -1,0 +1,4 @@
+horned-demon.glb   "Horned Demon" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+blind-stalker.glb  "Blind Stalker" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+armored-knight-rigged.glb, human-skeleton-rigged.glb, viking-rigged.glb: Grab3D (https://grab3d.com), CC0 1.0
+Models are unmodified; the game tints them at run time.
