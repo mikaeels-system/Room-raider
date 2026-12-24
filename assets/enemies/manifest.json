@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "game": "Room Raider",
+  "format": "glTF Binary (.glb)",
+  "status": "asset-specification-only",
+  "note": "These entries define the intended enemy roster and runtime contract. They are not rigged models or animation files.",
+  "defaults": {
+    "units": "metres",
+    "forwardAxis": "+Z",
+    "upAxis": "+Y",
+    "origin": "ground-centre",
+    "textureWorkflow": "PBR metallic-roughness",
+    "target": "browser real-time rendering",
+    "recommendedTextureMax": 2048,
+    "recommendedTriangleBudget": 25000,
+    "requiredAnimationClips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Attack",
+      "Hit",
+      "Death",
+      "Spawn"
+    ]
+  },
+  "enemies": [
+    {
+      "id": "zombie",
+      "name": "Zombie",
+      "role": "basic-melee",
+      "scale": 1,
+      "attacks": [
+        "melee-lunge"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Attack",
+        "Hit",
+        "Death",
+        "Spawn"
+      ]
+    },
+    {
+      "id": "goblin",
+      "name": "Goblin",
+      "role": "fast-attacker",
+      "scale": 0.7,
+      "attacks": [
+        "quick-slash",
+        "pounce"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Attack",
+        "Hit",
+        "Death",
+        "Spawn"
+      ]
+    },
+    {
+      "id": "orc",
+      "name": "Orc",
+      "role": "heavy-enemy",
+      "scale": 1.25,
+      "attacks": [
+        "heavy-slam"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Attack",
+        "Hit",
+        "Death",
+        "Spawn"
+      ]
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "role": "sword-and-shield",
+      "scale": 1,
+      "attacks": [
+        "sword-slash",
+        "shield-block"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Attack",
+        "Block",
+        "Hit",
+        "Death",
+        "Spawn"
+      ]
+    },
+    {
+      "id": "mutant",
+      "name": "Mutant",
+      "role": "boss-type",
+      "scale": 1.5,
+      "attacks": [
+        "charge",
+        "heavy-swipe"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Attack",
+        "SpecialAttack",
+        "Hit",
+        "Death",
+        "Spawn"
+      ]
+    },
+    {
+      "id": "bandit",
+      "name": "Bandit",
+      "role": "armed-human",
+      "scale": 1,
+      "attacks": [
+        "aim",
+        "shoot",
+        "melee-buttstroke"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Aim",
+        "Shoot",
+        "Reload",
+        "Hit",
+        "Death",
+        "Spawn"
+      ]
+    },
+    {
+      "id": "demon",
+      "name": "Demon",
+      "role": "supernatural-heavy",
+      "scale": 1.2,
+      "attacks": [
+        "claw-swipe",
+        "supernatural-blast"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Attack",
+        "SpecialAttack",
+        "Hit",
+        "Death",
+        "Spawn"
+      ]
+    },
+    {
+      "id": "dark-knight",
+      "name": "Dark Knight",
+      "role": "armoured-elite",
+      "scale": 1.15,
+      "attacks": [
+        "sword-slash",
+        "shield-block",
+        "heavy-strike"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Attack",
+        "Block",
+        "SpecialAttack",
+        "Hit",
+        "Death",
+        "Spawn"
+      ]
+    },
+    {
+      "id": "spider",
+      "name": "Spider",
+      "role": "fast-crawler",
+      "scale": 0.65,
+      "attacks": [
+        "pounce",
+        "bite"
+      ],
+      "clips": [
+        "Idle",
+        "Crawl",
+        "Run",
+        "Attack",
+        "Hit",
+        "Death",
+        "Spawn"
+      ]
+    },
+    {
+      "id": "giant-rat",
+      "name": "Giant Rat",
+      "role": "swarm-enemy",
+      "scale": 0.55,
+      "attacks": [
+        "bite",
+        "quick-lunge"
+      ],
+      "clips": [
+        "Idle",
+        "Crawl",
+        "Run",
+        "Attack",
+        "Hit",
+        "Death",
+        "Spawn"
+      ]
+    }
+  ],
+  "fileConvention": "assets/enemies/<id>/<id>.glb",
+  "runtimeRules": [
+    "Load models asynchronously and show a lightweight fallback while loading.",
+    "Reuse shared materials and dispose model resources when no longer needed.",
+    "Use animation names exactly as listed; optional clips may be safely skipped if absent.",
+    "Use simplified collision capsules for humanoids and suitable bounding volumes for spider/rat.",
+    "Do not load all ten high-detail models simultaneously on mobile devices; preload by wave."
+  ]
+}
